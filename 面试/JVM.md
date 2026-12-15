@@ -1,4 +1,4 @@
-## JVM
+## JVM和java新特性
 
 1.java内存区域
 
@@ -57,4 +57,23 @@ public abstract class ClassLoader {
 重写loadclass()方法打破双亲委派模型，重写 `loadClass()`方法之后，我们就可以改变传统双亲委派模型的执行流程。例如，子类加载器可以在委派给父类加载器之前，先自己尝试加载这个类，或者在父类加载器返回之后，再尝试从其他地方加载这个类。具体的规则由我们自己实现，根据项目需求定制化。
 
 
+
+7.java8 什么是lambda表达式
+
+Lambda表达式可以把一段行为作为参数传递，是函数式接口实例的一种简洁表达。
+
+```java
+List<String>names = Arrays.asList("Java","Go","Rust");
+names.forEach(name->System.out.println(name));
+//lambda写法
+names.forEach(System.out::println);
+```
+
+8.java 9 的List.of()和Arrays.asList()有什么区别？
+
+- List.of()返回不可修改列表，不能执行 add()、remove()、或set()，并且不允许null元素
+- Arrays.asList()返回数组的定长视图，不能增删元素，但可以通过set()修改元素。
+- Arrays.asList()与原数组相互影响，修改其中一方的元素，另一方也能看见。
+
+同类的Set.of()和Map.of()除了不允许null，还会拒绝重复元素或重复键
 
